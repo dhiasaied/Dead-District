@@ -1,0 +1,69 @@
+name: dead_district
+description: "DEAD DISTRICT - a third-person 3D survival game for Android and iOS, built with Flutter and flutter_scene."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.4
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  flutter_scene: 0.25.1
+  flutter_scene_soloud: ^0.3.0
+  vector_math: ^2.4.4
+  shared_preferences: ^2.5.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+# Lighting features the game never uses are left out of the shaders, which
+# makes them smaller and quicker to compile on the phone.
+hooks:
+  user_defines:
+    flutter_scene:
+      lighting_features:
+        irradiance_field: false
+        rect_area_lights: false
+        environment_blending: false
+        parallax_reflection: false
+        point_shadows: false
+        pcss_shadows: false
+        variance_shadows: false
+        shadow_transmission: false
+        advanced_ambient_occlusion: false
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/models/
+    - assets/textures/
+    - assets/audio/
+    - flutter_scene_generated/
+    - path: flutter_scene_generated/metal_ios/
+      platforms:
+        - ios
+    - path: flutter_scene_generated/metal_desktop/
+      platforms:
+        - macos
+    - path: flutter_scene_generated/opengl_es_vulkan/
+      platforms:
+        - android
+        - linux
+        - windows
+    - path: flutter_scene_generated/opengl_es/
+      platforms:
+        - web
+  fonts:
+    - family: Title
+      fonts:
+        - asset: assets/fonts/SofiaSansExtraCondensed.ttf
+    - family: Text
+      fonts:
+        - asset: assets/fonts/AtkinsonHyperlegibleNext.ttf
